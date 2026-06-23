@@ -1,0 +1,108 @@
+import React from "react";
+
+const attendanceData = [
+  {
+    id: 1,
+    trainer: "John",
+    session: "React Basics",
+    date: "2026-06-20",
+    attendees: 25,
+    absent: 5,
+  },
+  {
+    id: 2,
+    trainer: "Sarah",
+    session: "JavaScript Advanced",
+    date: "2026-06-21",
+    attendees: 18,
+    absent: 2,
+  },
+  {
+    id: 3,
+    trainer: "David",
+    session: "Node.js",
+    date: "2026-06-22",
+    attendees: 22,
+    absent: 3,
+  },
+];
+
+export default function TrainerAttendanceDashboard() {
+  const totalPresent = attendanceData.reduce(
+    (sum, item) => sum + item.attendees,
+    0
+  );
+
+  const totalAbsent = attendanceData.reduce(
+    (sum, item) => sum + item.absent,
+    0
+  );
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>Trainer Session Attendance Dashboard</h1>
+
+      <div
+        style={{
+          display: "flex",
+          gap: "20px",
+          marginBottom: "20px",
+        }}
+      >
+        <div
+          style={{
+            background: "#e3f2fd",
+            padding: "15px",
+            borderRadius: "10px",
+            width: "200px",
+          }}
+        >
+          <h3>Total Present</h3>
+          <h2>{totalPresent}</h2>
+        </div>
+
+        <div
+          style={{
+            background: "#ffebee",
+            padding: "15px",
+            borderRadius: "10px",
+            width: "200px",
+          }}
+        >
+          <h3>Total Absent</h3>
+          <h2>{totalAbsent}</h2>
+        </div>
+      </div>
+
+      <table
+        border="1"
+        cellPadding="10"
+        style={{
+          borderCollapse: "collapse",
+          width: "100%",
+        }}
+      >
+        <thead>
+          <tr>
+            <th>Trainer</th>
+            <th>Session</th>
+            <th>Date</th>
+            <th>Present</th>
+            <th>Absent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {attendanceData.map((item) => (
+            <tr key={item.id}>
+              <td>{item.trainer}</td>
+              <td>{item.session}</td>
+              <td>{item.date}</td>
+              <td>{item.attendees}</td>
+              <td>{item.absent}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
